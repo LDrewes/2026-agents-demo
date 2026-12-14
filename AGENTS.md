@@ -1,3 +1,22 @@
+<team-guidelines>
+=== team rules ===
+# Scope van wijzgingen 
+Wijzig alleen bestanden van de actieve epic. Noem vooraf de bestanden die je wilt wijzigen. Ontdek je een noodzakelijke wijziging buiten de epic, stop en beschrijf die als voorstel.
+
+# Gedeelde code en overleg
+Voorgestelde wijzigingen aan gedeelde interfaces, modellen of dependencies worden eerst met alle betrokken eigenaren besproken en 
+vastgelegd. Verdeel het werk voordat code wordt aangepast.
+
+# Git workflow
+Werk op een eigen featurebranch. Toon de diff voor een commit. Laat de student de commit en pull request controleren. Push of merge niet zelfstandig naar main; voer geen destructieve Git-acties uit.
+
+# Menselijke controle en verantwoording
+Lever vooraf een wijzigingsplan. Geef na afloop een lijst met bestanden, redenen en testresultaten. De verantwoordelijke student controleert de diff, begrijpt de oplossing en kan eigen ontwerpkeuzes en tests verantwoorden.
+
+# Commentaar en complexiteit
+Voeg bij alle classes en functies nederlands verklarend commentaar toe. Houd de code eenvoudig zodat een junior dev deze kan lezen en begrijpen.
+</team-guidelines>
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

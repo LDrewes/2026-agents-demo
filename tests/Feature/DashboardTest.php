@@ -8,10 +8,16 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
+/**
+ * Test de belangrijkste functies van het takenoverzicht.
+ */
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Controleert of het dashboard taken en categorieën toont.
+     */
     #[Test]
     public function it_displays_the_dashboard_with_tasks(): void
     {
@@ -28,21 +34,9 @@ class DashboardTest extends TestCase
         $response->assertSee('Werk');
     }
 
-    #[Test]
-    public function it_can_create_a_category(): void
-    {
-        $response = $this->from(route('dashboard'))->post(route('categories.store'), [
-            'name' => 'Studie',
-            'color' => 'emerald',
-        ]);
-
-        $response->assertRedirect(route('dashboard'));
-        $this->assertDatabaseHas('categories', [
-            'name' => 'Studie',
-            'color' => 'emerald',
-        ]);
-    }
-
+    /**
+     * Controleert of een gebruiker een nieuwe taak kan aanmaken.
+     */
     #[Test]
     public function it_can_create_a_task(): void
     {
@@ -64,6 +58,9 @@ class DashboardTest extends TestCase
         ]);
     }
 
+    /**
+     * Controleert of een taak kan worden afgevinkt en verwijderd.
+     */
     #[Test]
     public function it_can_toggle_and_delete_a_task(): void
     {

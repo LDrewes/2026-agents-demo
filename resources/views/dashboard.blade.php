@@ -83,38 +83,11 @@
                 </section>
 
                 <section class="rounded-3xl border border-stone-200/80 bg-white p-6 shadow-sm">
-                    <h2 class="text-lg font-semibold text-stone-950">Nieuwe categorie</h2>
-                    <p class="mt-1 text-sm text-stone-500">Bijvoorbeeld Werk, Thuis of Studie.</p>
-
-                    <form action="{{ route('categories.store') }}" method="POST" class="mt-5 space-y-4">
-                        @csrf
-                        <div>
-                            <label for="category-name" class="mb-1.5 block text-sm font-medium text-stone-700">Naam</label>
-                            <input id="category-name" name="name" type="text" value="{{ old('name') }}" maxlength="50" required
-                                   class="w-full rounded-2xl border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-900 outline-none ring-0 transition placeholder:text-stone-400 focus:border-amber-400 focus:bg-white focus:ring-2 focus:ring-amber-100"
-                                   placeholder="Bijv. Werk">
-                            @error('name')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="category-color" class="mb-1.5 block text-sm font-medium text-stone-700">Kleur</label>
-                            <select id="category-color" name="color"
-                                    class="w-full rounded-2xl border-stone-300 bg-stone-50 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-400 focus:bg-white focus:ring-2 focus:ring-amber-100">
-                                @foreach (['slate' => 'Leisteen', 'emerald' => 'Groen', 'amber' => 'Amber', 'sky' => 'Blauw', 'rose' => 'Roze'] as $value => $label)
-                                    <option value="{{ $value }}" @selected(old('color', 'slate') === $value)>{{ $label }}</option>
-                                @endforeach
-                            </select>
-                            @error('color')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-stone-800">
-                            Categorie toevoegen
-                        </button>
-                    </form>
+                    <h2 class="text-lg font-semibold text-stone-950">Categorieën gebruiken</h2>
+                    <p class="mt-2 text-sm leading-6 text-stone-500">
+                        Categorieën staan vast in dit overzicht. Kies links een categorie om taken te filteren of selecteer
+                        "Geen categorie" bij een nieuwe taak.
+                    </p>
                 </section>
             </aside>
 
